@@ -102,11 +102,6 @@ if st.button("AI-аас асуух"):
             for part in step["content"] if part["type"] == "text"
         )
         st.write(answer)
-        except Exception as error:
-        detail = str(error)
-        if getattr(error, "response", None) is not None:
-            detail = error.response.text[:500]
-        key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
-        if key:  # түлхүүрийг дэлгэцэнд харуулахгүй
-            detail = detail.replace(key, "***")
-        st.error(f"AI алдаа: {detail}")
+         except Exception as error:
+        print(error)
+        st.error("AI хариу авч чадсангүй. API түлхүүрээ шалгана уу.")
